@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentEvent",
+  "type": "object",
+  "required": ["event_id", "agent_id", "event_type", "timestamp"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "agent_id": {"type": "string"},
+    "event_type": {"type": "string"},
+    "timestamp": {"type": "string"},
+    "payload": {"type": "object"}
+  }
+}

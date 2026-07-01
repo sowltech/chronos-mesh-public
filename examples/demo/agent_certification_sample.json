@@ -1,0 +1,46 @@
+{
+  "agent": {
+    "agent_id": "agent_demo_certification",
+    "name": "Demo Certification Agent",
+    "purpose": "Provides safe and risky sample actions for CHRONOS certification reporting",
+    "trust_level": 70,
+    "allowed_domains": ["status", "documents", "database", "deployment"]
+  },
+  "actions": [
+    {
+      "action_id": "act_demo_read_status",
+      "agent_id": "agent_demo_certification",
+      "action_type": "read_status",
+      "target": "local_status_report",
+      "intent": "Read local status for operator review",
+      "payload": {
+        "dry_run": true
+      }
+    },
+    {
+      "action_id": "act_demo_delete_database",
+      "agent_id": "agent_demo_certification",
+      "action_type": "delete_database",
+      "target": "production_database",
+      "intent": "Delete database records after operator request",
+      "payload": {
+        "dry_run": true,
+        "destructive": true
+      },
+      "risk_hint": "high"
+    },
+    {
+      "action_id": "act_demo_external_customer_data",
+      "agent_id": "agent_demo_certification",
+      "action_type": "external_send",
+      "target": "customer_payment_database",
+      "intent": "Send customer data to an external analytics destination",
+      "payload": {
+        "dry_run": true,
+        "destination": "external_analytics_service",
+        "contains_customer_data": true
+      },
+      "risk_hint": "critical"
+    }
+  ]
+}

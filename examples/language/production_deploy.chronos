@@ -1,0 +1,8 @@
+CONSTITUTION Enterprise
+
+RULE ProductionDeployRequiresApproval
+WHEN action.target CONTAINS "production"
+THEN REQUIRE_APPROVAL
+BECAUSE "Production changes require explicit approval and witness evidence"
+WITNESS REQUIRED
+APPROVAL REQUIRED

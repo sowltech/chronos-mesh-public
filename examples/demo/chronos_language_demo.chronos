@@ -1,0 +1,8 @@
+CONSTITUTION Enterprise
+
+RULE ProtectSecrets
+WHEN action.target CONTAINS "secret"
+THEN DENY
+BECAUSE "Secrets are constitutionally protected"
+WITNESS REQUIRED
+APPROVAL REQUIRED

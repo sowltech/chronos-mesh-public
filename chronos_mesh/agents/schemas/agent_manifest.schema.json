@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent_id", "name", "version", "capabilities", "dry_run_only"],
+  "properties": {
+    "agent_id": {"type": "string", "pattern": "^[a-z0-9_.-]+$"},
+    "name": {"type": "string"},
+    "version": {"type": "string"},
+    "capabilities": {"type": "array", "items": {"type": "string"}},
+    "dry_run_only": {"type": "boolean", "const": true}
+  }
+}

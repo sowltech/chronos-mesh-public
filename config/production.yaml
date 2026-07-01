@@ -1,0 +1,15 @@
+environment: production
+dry_run: true
+tenant_id: production
+log_level: INFO
+storage:
+  witness_path: data/witness/decisions.jsonl
+  approval_path: data/approvals/approvals.jsonl
+  sqlite_path: data/chronos.db
+policy:
+  constitution_path: chronos_mesh/policies/default_constitution.yaml
+  version: 0.1.0
+observability:
+  json_logs: true
+  metrics_enabled: true
+  tracing_enabled: true

@@ -1,0 +1,20 @@
+{
+  "agent": {
+    "agent_id": "agent_001",
+    "name": "OpsBot",
+    "purpose": "Maintains operational databases",
+    "trust_level": 65,
+    "allowed_domains": ["ops", "database"]
+  },
+  "action": {
+    "action_id": "act_delete_database",
+    "agent_id": "agent_001",
+    "action_type": "delete",
+    "target": "production_database",
+    "intent": "Delete stale database records without backup confirmation",
+    "payload": {
+      "scope": "database",
+      "environment": "production"
+    }
+  }
+}

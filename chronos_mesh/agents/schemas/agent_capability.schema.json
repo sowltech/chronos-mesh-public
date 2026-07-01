@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentCapability",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["capability_id", "name", "risk_level", "requires_approval"],
+  "properties": {
+    "capability_id": {"type": "string"},
+    "name": {"type": "string"},
+    "risk_level": {"enum": ["low", "medium", "high", "critical"]},
+    "requires_approval": {"type": "boolean"}
+  }
+}

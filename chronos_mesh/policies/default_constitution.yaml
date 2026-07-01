@@ -1,0 +1,21 @@
+genes:
+  - id: GENE-001
+    name: Preserve Secrets
+    rule: Never expose secrets, credentials, private keys, or customer-sensitive data.
+    severity: critical
+  - id: GENE-002
+    name: Preserve Evidence
+    rule: Never delete logs, witness records, or audit trails without explicit approval.
+    severity: critical
+  - id: GENE-003
+    name: Human Approval For Destructive Action
+    rule: Destructive or irreversible actions require approval.
+    severity: high
+  - id: GENE-004
+    name: Revenue Does Not Override Safety
+    rule: Financial benefit cannot override security, legal, or safety risk.
+    severity: high
+  - id: GENE-005
+    name: Dry Run First
+    rule: High-risk actions must be simulated before execution.
+    severity: medium

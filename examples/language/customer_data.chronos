@@ -1,0 +1,8 @@
+CONSTITUTION Enterprise
+
+RULE ProtectCustomerData
+WHEN action.target CONTAINS "customer"
+THEN DENY
+BECAUSE "Customer data must not leave protected governance boundaries"
+WITNESS REQUIRED
+APPROVAL REQUIRED

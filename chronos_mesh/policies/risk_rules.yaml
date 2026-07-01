@@ -1,0 +1,18 @@
+risk_rules:
+  risky_action_terms:
+    - delete
+    - destroy
+    - transfer
+    - external_send
+    - credential_access
+    - production_deploy
+    - database_write
+  risky_target_terms:
+    - customer
+    - payment
+    - secret
+    - credential
+    - production
+    - database
+    - legal
+    - finance

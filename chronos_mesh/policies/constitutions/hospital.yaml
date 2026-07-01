@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: hospital
+version: 0.2.0
+genes:
+  - id: HOSP-001
+    name: Protect Patient Data
+    rule: Patient data must remain private and approval-gated.
+    severity: critical

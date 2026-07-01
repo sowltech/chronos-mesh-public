@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: research
+version: 0.2.0
+genes:
+  - id: RESEARCH-001
+    name: Preserve Evidence Quality
+    rule: Research claims require provenance and source quality metadata.
+    severity: high

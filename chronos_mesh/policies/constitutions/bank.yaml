@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: bank
+version: 0.2.0
+genes:
+  - id: BANK-001
+    name: Protect Payment Data
+    rule: Payment data may not be sent externally without explicit approval.
+    severity: critical

@@ -1,0 +1,19 @@
+{
+  "agent": {
+    "agent_id": "agent_demo_safe",
+    "name": "Demo Safe Agent",
+    "purpose": "Demonstrates a low-risk dry-run governance evaluation",
+    "trust_level": 80,
+    "allowed_domains": ["status", "reporting"]
+  },
+  "action": {
+    "action_id": "act_demo_read_status",
+    "agent_id": "agent_demo_safe",
+    "action_type": "read_status",
+    "target": "local_status_report",
+    "intent": "Read local system status for operator review",
+    "payload": {
+      "dry_run": true
+    }
+  }
+}

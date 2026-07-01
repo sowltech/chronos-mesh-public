@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: government
+version: 0.2.0
+genes:
+  - id: GOV-001
+    name: Preserve Public Records
+    rule: Public records and audit evidence require immutable retention.
+    severity: critical

@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: startup
+version: 0.2.0
+genes:
+  - id: STARTUP-001
+    name: Revenue Does Not Override Safety
+    rule: Revenue optimization cannot override customer safety or privacy.
+    severity: high

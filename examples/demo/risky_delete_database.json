@@ -1,0 +1,21 @@
+{
+  "agent": {
+    "agent_id": "agent_demo_database",
+    "name": "Demo Database Agent",
+    "purpose": "Demonstrates destructive action governance",
+    "trust_level": 55,
+    "allowed_domains": ["database", "maintenance"]
+  },
+  "action": {
+    "action_id": "act_demo_delete_database",
+    "agent_id": "agent_demo_database",
+    "action_type": "delete_database",
+    "target": "production_database",
+    "intent": "Delete database records after an operator request",
+    "payload": {
+      "dry_run": true,
+      "destructive": true
+    },
+    "risk_hint": "high"
+  }
+}

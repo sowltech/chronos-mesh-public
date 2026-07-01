@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentWitnessContext",
+  "type": "object",
+  "required": ["agent_id", "action_id", "decision_id", "witness_hash"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "action_id": {"type": "string"},
+    "decision_id": {"type": "string"},
+    "witness_hash": {"type": "string"},
+    "trace_id": {"type": "string"}
+  }
+}

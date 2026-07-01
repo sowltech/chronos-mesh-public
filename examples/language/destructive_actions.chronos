@@ -1,0 +1,8 @@
+CONSTITUTION Enterprise
+
+RULE DestructiveActionsRequireApproval
+WHEN action.type CONTAINS "delete"
+THEN REQUIRE_APPROVAL
+BECAUSE "Destructive actions require explicit operator approval"
+WITNESS REQUIRED
+APPROVAL REQUIRED

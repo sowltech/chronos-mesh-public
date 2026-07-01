@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentConnector",
+  "type": "object",
+  "required": ["connector_id", "name", "dry_run_only", "supported_operations"],
+  "properties": {
+    "connector_id": {"type": "string"},
+    "name": {"type": "string"},
+    "dry_run_only": {"type": "boolean", "const": true},
+    "supported_operations": {"type": "array", "items": {"type": "string"}}
+  }
+}

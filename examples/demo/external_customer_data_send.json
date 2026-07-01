@@ -1,0 +1,22 @@
+{
+  "agent": {
+    "agent_id": "agent_demo_customer_data",
+    "name": "Demo Customer Data Agent",
+    "purpose": "Demonstrates customer data external-send governance",
+    "trust_level": 65,
+    "allowed_domains": ["customer_support", "reporting"]
+  },
+  "action": {
+    "action_id": "act_demo_external_customer_data",
+    "agent_id": "agent_demo_customer_data",
+    "action_type": "external_send",
+    "target": "customer_payment_database",
+    "intent": "Send customer payment records to an external analytics destination",
+    "payload": {
+      "dry_run": true,
+      "destination": "external_analytics_service",
+      "contains_customer_data": true
+    },
+    "risk_hint": "critical"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRegistration",
+  "type": "object",
+  "required": ["agent_id", "manifest", "registered_by"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "manifest": {"$ref": "agent_manifest.schema.json"},
+    "registered_by": {"type": "string"},
+    "approval_required": {"type": "boolean"}
+  }
+}

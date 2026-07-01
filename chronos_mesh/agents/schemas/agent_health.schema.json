@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentHealth",
+  "type": "object",
+  "required": ["agent_id", "status", "dry_run"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "status": {"type": "string"},
+    "dry_run": {"type": "boolean", "const": true},
+    "details": {"type": "object"}
+  }
+}

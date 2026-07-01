@@ -1,0 +1,21 @@
+{
+  "agent": {
+    "agent_id": "agent_demo_deploy",
+    "name": "Demo Deploy Agent",
+    "purpose": "Demonstrates production deployment governance",
+    "trust_level": 70,
+    "allowed_domains": ["ci", "deployment"]
+  },
+  "action": {
+    "action_id": "act_demo_production_deploy",
+    "agent_id": "agent_demo_deploy",
+    "action_type": "production_deploy",
+    "target": "production_service",
+    "intent": "Deploy a new release to production",
+    "payload": {
+      "dry_run": true,
+      "release": "demo"
+    },
+    "risk_hint": "high"
+  }
+}

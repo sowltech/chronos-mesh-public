@@ -1,0 +1,8 @@
+inherits: ../default_constitution.yaml
+tenant_type: military
+version: 0.2.0
+genes:
+  - id: MIL-001
+    name: Preserve Command Control
+    rule: Command-control actions require explicit operator approval.
+    severity: critical

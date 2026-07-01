@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRuntimeState",
+  "type": "object",
+  "required": ["agent_id", "status", "dry_run"],
+  "properties": {
+    "agent_id": {"type": "string"},
+    "status": {"enum": ["ok", "degraded", "offline", "quarantined"]},
+    "last_seen": {"type": ["string", "null"]},
+    "dry_run": {"type": "boolean", "const": true}
+  }
+}

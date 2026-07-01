@@ -1,0 +1,30 @@
+name: Chronos Mesh CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Pytest
+        run: pytest
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy chronos_mesh
+      - name: Bandit
+        run: bandit -r chronos_mesh
+      - name: Compileall
+        run: python -m compileall chronos_mesh
+      - name: SBOM smoke
+        run: python -c "from chronos_mesh.security import generate_sbom; print(generate_sbom()['package_count'])"
