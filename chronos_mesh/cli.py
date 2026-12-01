@@ -59,6 +59,15 @@ def approval_create(action_id: str, hours: int = 1) -> None:
     print_json(data=approval.__dict__)
 
 
+@approval_app.command("claim")
+def approval_claim(approval_id: str, action_id: str) -> None:
+    config = ChronosConfig.default()
+    claimed = ApprovalStore(config.approvals_path).claim(approval_id, action_id)
+    print_json(data={"claimed": claimed})
+    if not claimed:
+        raise typer.Exit(code=1)
+
+
 @agents_app.command("list")
 def agents_list() -> None:
     registry = builtin_registry()

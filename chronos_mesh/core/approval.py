@@ -2,11 +2,15 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import tempfile
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
+
+from filelock import FileLock
 
 
 @dataclass(frozen=True)
@@ -32,7 +36,9 @@ class ApprovalStore:
     def __init__(self, path: Path) -> None:
         self.path = path
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.touch(exist_ok=True)
+        self.lock = FileLock(str(path) + ".lock")
+        with self.lock:
+            self.path.touch(exist_ok=True)
 
     def create(
         self,
@@ -48,7 +54,7 @@ class ApprovalStore:
             "used": False,
         }
         record["approval_hash"] = _hash_record(record)
-        with self.path.open("a", encoding="utf-8") as handle:
+        with self.lock, self.path.open("a", encoding="utf-8") as handle:
             handle.write(json.dumps(record, sort_keys=True) + "\n")
         return ApprovalRecord(
             approval_id=str(record["approval_id"]),
@@ -60,6 +66,10 @@ class ApprovalStore:
         )
 
     def list(self) -> list[ApprovalRecord]:
+        with self.lock:
+            return self._read_records()
+
+    def _read_records(self) -> list[ApprovalRecord]:
         records: list[ApprovalRecord] = []
         for line in self.path.read_text(encoding="utf-8").splitlines():
             if line.strip():
@@ -67,23 +77,56 @@ class ApprovalStore:
         return records
 
     def validate(self, approval_id: str, action_id: str) -> bool:
-        for record in self.list():
-            if record.approval_id != approval_id:
-                continue
-            if record.action_id != action_id or record.used:
-                return False
-            if datetime.fromisoformat(record.expires_at) <= datetime.now(UTC):
-                return False
-            return record.approval_hash == _hash_record(record.__dict__)
-        return False
+        return any(
+            record.approval_id == approval_id and self._valid(record, action_id)
+            for record in self.list()
+        )
+
+    @staticmethod
+    def _valid(record: ApprovalRecord, action_id: str) -> bool:
+        return (
+            record.action_id == action_id
+            and not record.used
+            and datetime.fromisoformat(record.expires_at) > datetime.now(UTC)
+            and record.approval_hash == _hash_record(record.__dict__)
+        )
+
+    def claim(self, approval_id: str, action_id: str) -> bool:
+        """Consume a valid approval once. Only True authorizes the caller to proceed."""
+        with self.lock:
+            records = self._read_records()
+            for record in records:
+                if record.approval_id == approval_id:
+                    if not self._valid(record, action_id):
+                        return False
+                    self._write_used(records, approval_id)
+                    return True
+            return False
 
     def mark_used(self, approval_id: str) -> None:
-        records = [record.__dict__ for record in self.list()]
-        for record in records:
-            if record["approval_id"] == approval_id:
-                record["used"] = True
-                record["approval_hash"] = _hash_record(record)
-        self.path.write_text(
-            "".join(json.dumps(record, sort_keys=True) + "\n" for record in records),
-            encoding="utf-8",
-        )
+        """Retire an approval unconditionally. Use claim() for authorization."""
+        with self.lock:
+            self._write_used(self._read_records(), approval_id)
+
+    def _write_used(self, records: list[ApprovalRecord], approval_id: str) -> None:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=self.path.parent, delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            try:
+                for record in records:
+                    data = vars(record).copy()
+                    if record.approval_id == approval_id:
+                        data["used"] = True
+                        data["approval_hash"] = _hash_record(data)
+                    handle.write(json.dumps(data, sort_keys=True) + "\n")
+                handle.flush()
+                os.fsync(handle.fileno())
+            except BaseException:
+                handle.close()
+                temporary.unlink(missing_ok=True)
+                raise
+        try:
+            os.replace(temporary, self.path)
+        finally:
+            temporary.unlink(missing_ok=True)
